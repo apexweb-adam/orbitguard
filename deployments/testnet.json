@@ -1,0 +1,104 @@
+{
+  "network": "testnet",
+  "run_utc": "2026-12-17T08:13:07Z",
+  "contract_id": "CAAH5B5Z6RHTUTZQKLHGAXNOYV54J2WH7HLGWPNMLKJAGORY4FJD3VK4",
+  "xlm_asset_contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "accounts": {
+    "owner": "GBZABTSDQZEDJ6BMXQEB6ITE7WCSYWNSQ3GIXKKNLICPAMKR2S7YABEB",
+    "agent": "GASM6RAOAQLIE437KCQ5ENDCBO4LXKWH5CIFJ5PK4LLNHK3APYQ3IBBN",
+    "merchant_allowed": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
+    "merchant_unlisted": "GAXSYDVVHEIPQDYLUJEF3MWF5ZCD6Z7JSK4RMDQWJDDHQXEF3B5BFLFG"
+  },
+  "policy": {
+    "daily_budget_xlm": 6,
+    "per_payment_xlm": 2,
+    "merchant_per_day_xlm": 5,
+    "expires_in_days": 7
+  },
+  "steps": [
+    {
+      "step": "deploy",
+      "status": "ok",
+      "tx": "d3495994e938a9e31c63b3a0f2797c4b1cfd6bb8d9ed164e117066397651f12c",
+      "detail": "contract=CAAH5B5Z6RHTUTZQKLHGAXNOYV54J2WH7HLGWPNMLKJAGORY4FJD3VK4"
+    },
+    {
+      "step": "init",
+      "status": "ok",
+      "tx": "aafa2ea32c52e5412d0607a8fb004665ebad7f19502967e1de56e57e97eac24b",
+      "detail": "result=null"
+    },
+    {
+      "step": "owner-approve-10xlm",
+      "status": "ok",
+      "tx": "7ebac04f30f2fbb5da1bbfb4248cc51a2b1aa3092d399466a88f70dd54bbe290",
+      "detail": "result="
+    },
+    {
+      "step": "grant",
+      "status": "ok",
+      "tx": "266882ffcb2fabf864dd2c001712199e80526062b5010e5a4639e25fc3a0b6df",
+      "detail": "result="
+    },
+    {
+      "step": "check-1xlm",
+      "status": "ok",
+      "tx": "",
+      "detail": "result=\"50000000\""
+    },
+    {
+      "step": "pay-1xlm",
+      "status": "ok",
+      "tx": "176365d7777a665d3b4140569df4a6021cca7bbd1c2ce26eb150b252ba76df65",
+      "detail": "result=\"50000000\""
+    },
+    {
+      "step": "pay-2xlm",
+      "status": "ok",
+      "tx": "ad1815e191a433daa5c43f1d3926e5a861943e165b45034d1da0f506ba2e8816",
+      "detail": "result=\"30000000\""
+    },
+    {
+      "step": "pay-3xlm-over-cap",
+      "status": "refused",
+      "tx": "",
+      "detail": "Error(Contract, #6) (rejected in simulation, nothing sent)"
+    },
+    {
+      "step": "pay-unlisted-payee",
+      "status": "refused",
+      "tx": "",
+      "detail": "Error(Contract, #5) (rejected in simulation, nothing sent)"
+    },
+    {
+      "step": "pay-2xlm-again",
+      "status": "ok",
+      "tx": "2ca58e9ffa43e03eed0bb2e59a7f31736d63636529130c721a028cb203901dc5",
+      "detail": "result=\"10000000\""
+    },
+    {
+      "step": "pay-1xlm-payee-day",
+      "status": "refused",
+      "tx": "",
+      "detail": "Error(Contract, #7) (rejected in simulation, nothing sent)"
+    },
+    {
+      "step": "usage",
+      "status": "ok",
+      "tx": "",
+      "detail": "result={\"day_start\":1797465600,\"per_merchant\":{\"GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ\":\"50000000\"},\"spent_today\":\"50000000\"}"
+    },
+    {
+      "step": "revoke",
+      "status": "ok",
+      "tx": "90124704a5b528bf86f2ba15c62f0fb22e86b542824847738ee2af2578be635f",
+      "detail": "result=null"
+    },
+    {
+      "step": "pay-after-revoke",
+      "status": "refused",
+      "tx": "",
+      "detail": "Error(Contract, #3) (rejected in simulation, nothing sent)"
+    }
+  ]
+}
