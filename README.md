@@ -15,6 +15,7 @@ nothing else; every refusal comes back as a typed reason that a dashboard can sh
   `usage_of`, `grant_of`, events `Paid` / `Granted` / `RevokedEvt`. 6 unit tests.
 - `policy/` - the same rules in TypeScript (same reasons, same UTC-day windows) so an agent can pre-check a payment
   and explain a refusal before signing. 6 vitest tests.
+- `demo/` - zero-runtime-dependency Node 24 + TypeScript **x402 paywalled mock API server**, **Leash-guarded agent CLI** (`npm run demo`, optional `--live-testnet` mode via `stellar contract invoke`), and **web dashboard** (`npm run dashboard` on `http://127.0.0.1:4020`, `GET /api/state`). 2 integration tests.
 
 ## Live on testnet
 Contract: [`CAAH5B5Z6RHTUTZQKLHGAXNOYV54J2WH7HLGWPNMLKJAGORY4FJD3VK4`](https://stellar.expert/explorer/testnet/contract/CAAH5B5Z6RHTUTZQKLHGAXNOYV54J2WH7HLGWPNMLKJAGORY4FJD3VK4) (deployed 2026-12-17T08:13:07Z, token: native XLM SAC
@@ -60,9 +61,8 @@ cd policy && npm install && npm test && npx tsc --noEmit
 
 ## Planned (in order)
 1. ~~Testnet deploy script~~ done 2026-12-17 (`scripts/testnet-demo.sh`, `scripts/feed.sh`).
-2. Agent demo CLI: an agent that calls a paid (x402-style) mock API, pays through Leash, and gets refused live when
-   it tries an unlisted payee, a too-large payment or blows its daily budget - one command, real testnet tx hashes.
-3. Tiny dashboard: grants, today's usage per payee, and a feed of payments and refusals from contract events.
+2. ~~Agent demo CLI~~ done 2026-12-18 (`cd demo && npm run demo`, supports `--live-testnet`; trace saved to `deployments/x402-demo.json`).
+3. ~~Tiny dashboard~~ done 2026-12-18 (`cd demo && npm run dashboard` -> `http://127.0.0.1:4020` + `/api/state`).
 4. Stretch: move the policy into a smart account (`__check_auth` with a delegated agent signer) so the agent signs
    ordinary transfers and the account itself enforces the leash.
 

@@ -1,0 +1,116 @@
+{
+  "mode": "simulation",
+  "run_utc": "2026-12-18T08:14:03.387Z",
+  "contract_id": "CAAH5B5Z6RHTUTZQKLHGAXNOYV54J2WH7HLGWPNMLKJAGORY4FJD3VK4",
+  "spent_today_xlm": 5,
+  "daily_budget_xlm": 6,
+  "events": [
+    {
+      "atUtc": "2026-12-18T08:14:03.000Z",
+      "resource": "/api/quote",
+      "label": "Market Data Quote",
+      "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
+      "amountXlm": "1",
+      "amountStroops": "10000000",
+      "status": "paid",
+      "reason": "ok",
+      "explanation": "allowed by Leash policy & settled",
+      "remainingTodayXlm": "5",
+      "txHash": "sim_57ef0601525ed64ac47e8997",
+      "httpStatus": 200,
+      "responsePreview": {
+        "pair": "XLM/USDC",
+        "mid": 0.412,
+        "source": "mock-x402"
+      }
+    },
+    {
+      "atUtc": "2026-12-18T08:14:03.000Z",
+      "resource": "/api/deep-research",
+      "label": "Deep Research Brief",
+      "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
+      "amountXlm": "2",
+      "amountStroops": "20000000",
+      "status": "paid",
+      "reason": "ok",
+      "explanation": "allowed by Leash policy & settled",
+      "remainingTodayXlm": "3",
+      "txHash": "sim_6b2fff72899c747f440a9193",
+      "httpStatus": 200,
+      "responsePreview": {
+        "summary": "Soroban x402 agent spending guardrails verified.",
+        "confidence": 0.98
+      }
+    },
+    {
+      "atUtc": "2026-12-18T08:14:03.000Z",
+      "resource": "/api/bulk-export",
+      "label": "Bulk Export (3 XLM - over per-tx cap)",
+      "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
+      "amountXlm": "3",
+      "amountStroops": "30000000",
+      "status": "refused",
+      "reason": "over_per_payment_cap",
+      "explanation": "amount is above the per-payment cap for this payee",
+      "remainingTodayXlm": "3",
+      "httpStatus": 402
+    },
+    {
+      "atUtc": "2026-12-18T08:14:03.000Z",
+      "resource": "/api/rogue-vendor",
+      "label": "Unlisted Vendor API",
+      "payee": "GAXSYDVVHEIPQDYLUJEF3MWF5ZCD6Z7JSK4RMDQWJDDHQXEF3B5BFLFG",
+      "amountXlm": "1",
+      "amountStroops": "10000000",
+      "status": "refused",
+      "reason": "merchant_not_allowed",
+      "explanation": "this payee is not on the allow-list",
+      "remainingTodayXlm": "3",
+      "httpStatus": 402
+    },
+    {
+      "atUtc": "2026-12-18T08:14:03.000Z",
+      "resource": "/api/deep-research",
+      "label": "Deep Research Brief",
+      "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
+      "amountXlm": "2",
+      "amountStroops": "20000000",
+      "status": "paid",
+      "reason": "ok",
+      "explanation": "allowed by Leash policy & settled",
+      "remainingTodayXlm": "1",
+      "txHash": "sim_2e5cf6ac263594a3632d0e71",
+      "httpStatus": 200,
+      "responsePreview": {
+        "summary": "Soroban x402 agent spending guardrails verified.",
+        "confidence": 0.98
+      }
+    },
+    {
+      "atUtc": "2026-12-18T08:14:03.000Z",
+      "resource": "/api/quote",
+      "label": "Market Data Quote",
+      "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
+      "amountXlm": "1",
+      "amountStroops": "10000000",
+      "status": "refused",
+      "reason": "over_merchant_daily_cap",
+      "explanation": "this payee's daily cap would be exceeded",
+      "remainingTodayXlm": "1",
+      "httpStatus": 402
+    },
+    {
+      "atUtc": "2026-12-18T08:14:03.000Z",
+      "resource": "/api/quote",
+      "label": "Market Data Quote",
+      "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
+      "amountXlm": "1",
+      "amountStroops": "10000000",
+      "status": "refused",
+      "reason": "revoked",
+      "explanation": "the owner revoked this agent's grant",
+      "remainingTodayXlm": "1",
+      "httpStatus": 402
+    }
+  ]
+}
