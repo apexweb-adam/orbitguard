@@ -5,6 +5,7 @@
  */
 export type Reason =
   | "ok"
+  | "no_grant"
   | "revoked"
   | "expired"
   | "merchant_not_allowed"
@@ -90,6 +91,7 @@ export function record(p: Policy, usage: Usage, s: Spend): Usage {
 export function explain(d: Decision): string {
   switch (d.reason) {
     case "ok": return "allowed";
+    case "no_grant": return "this agent has no grant";
     case "revoked": return "the owner revoked this agent's grant";
     case "expired": return "the grant has expired";
     case "merchant_not_allowed": return "this payee is not on the allow-list";
@@ -98,4 +100,23 @@ export function explain(d: Decision): string {
     case "over_daily_budget": return "the agent's daily budget would be exceeded";
     case "non_positive_amount": return "amount must be positive";
   }
+}
+
+/** Soroban contract error codes (LeashError in contracts/leash/src/lib.rs) mapped to the typed reasons above. */
+export const CONTRACT_ERROR_REASONS: Readonly<Record<number, Reason>> = {
+  2: "no_grant",
+  3: "revoked",
+  4: "expired",
+  5: "merchant_not_allowed",
+  6: "over_per_payment_cap",
+  7: "over_merchant_daily_cap",
+  8: "over_daily_budget",
+  9: "non_positive_amount",
+};
+
+/** Parse "Error(Contract, #6)" (stellar-cli / RPC simulation output) into a typed reason, or null. */
+export function reasonFromContractError(text: string): Reason | null {
+  const m = /Error\(Contract,\s*#(\d+)\)/.exec(text);
+  if (!m) return null;
+  return CONTRACT_ERROR_REASONS[Number(m[1])] ?? null;
 }

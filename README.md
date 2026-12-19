@@ -8,14 +8,51 @@ Leash lets an owner give an agent a *leash*: an allow-list of payees, a per-paym
 an overall daily budget and an expiry, all enforced by a Soroban contract. The agent can pay inside the rules and
 nothing else; every refusal comes back as a typed reason that a dashboard can show.
 
+## Quickstart (3 commands, no keys, no network)
+```bash
+npm run demo        # x402 agent trace: 3 PAID + 4 typed REFUSED (writes deployments/x402-demo.json)
+npm run dashboard   # http://127.0.0.1:4020 - live testnet links + interactive Policy Playground
+cargo test          # 10 Soroban contract tests
+```
+(First time: `cd policy && npm install && cd ../demo && npm install`; Node 24+, Rust stable. `npm test` at the root runs every suite.)
+
+## Architecture
+```mermaid
+sequenceDiagram
+  participant O as Owner
+  participant L as Leash contract (Soroban)
+  participant A as AI agent (LeashAgentClient)
+  participant M as x402 API (payee)
+  O->>L: approve(token) + grant(agent, policy)
+  A->>M: GET /api/deep-research
+  M-->>A: 402 Payment Required (amount, payee, nonce)
+  A->>A: policy mirror pre-check (typed reason, no signing if refused)
+  A->>L: pay(agent, payee, amount)
+  L->>L: allow-list, per-payment, per-payee/day, daily budget, expiry, revoked
+  L->>M: transfer_from(owner -> payee)  + Paid event
+  A->>M: GET + X-Payment-Proof
+  M-->>A: 200 OK (data)
+  O->>L: revoke(agent)  (instant kill switch)
+```
+
+Typed refusals (contract error code -> reason): #2 no_grant, #3 revoked, #4 expired, #5 merchant_not_allowed,
+#6 over_per_payment_cap, #7 over_merchant_daily_cap, #8 over_daily_budget, #9 non_positive_amount.
+
+## Dashboard Policy Playground
+`npm run dashboard` serves a zero-dependency page with an interactive playground: edit the daily budget,
+per-payment and per-payee caps, toggle **revoked** / **expired**, then fire agent x402 requests (`/api/quote`,
+`/api/deep-research`, `/api/bulk-export`, `/api/rogue-vendor`) and watch PAID vs typed REFUSED decisions with
+the HTTP 402 trace. JSON API: `GET /api/sandbox`, `POST /api/sandbox/request {endpoint}`, `POST /api/sandbox/config`, `POST /api/sandbox/reset`, `GET /api/state`.
+Testnet health check (2026-12-19): [`deployments/testnet-health.md`](deployments/testnet-health.md). 2-minute video script: [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
+
 ## What is here
 - `contracts/leash` - Soroban contract (soroban-sdk 30). The owner `approve`s the contract on a SEP-41 token
   (e.g. testnet XLM SAC or USDC), `grant`s an agent a policy, and the agent calls `pay(agent, merchant, amount)`;
   the contract checks the policy and moves funds with `transfer_from`. Also `check` (dry run), `revoke`,
-  `usage_of`, `grant_of`, events `Paid` / `Granted` / `RevokedEvt`. 6 unit tests.
+  `usage_of`, `grant_of`, events `Paid` / `Granted` / `RevokedEvt`. 10 unit tests (incl. dry-run, exact-cap boundaries, expiry boundary, typed NoGrant).
 - `policy/` - the same rules in TypeScript (same reasons, same UTC-day windows) so an agent can pre-check a payment
-  and explain a refusal before signing. 6 vitest tests.
-- `demo/` - zero-runtime-dependency Node 24 + TypeScript **x402 paywalled mock API server**, **Leash-guarded agent CLI** (`npm run demo`, optional `--live-testnet` mode via `stellar contract invoke`), and **web dashboard** (`npm run dashboard` on `http://127.0.0.1:4020`, `GET /api/state`). 2 integration tests.
+  and explain a refusal before signing. 10 vitest tests, plus `reasonFromContractError` mapping `Error(Contract, #n)` to typed reasons.
+- `demo/` - zero-runtime-dependency Node 24 + TypeScript **x402 paywalled mock API server**, **Leash-guarded agent CLI** (`npm run demo`, optional `--live-testnet` mode via `stellar contract invoke`), and **web dashboard** (`npm run dashboard` on `http://127.0.0.1:4020`, `GET /api/state`). 6 tests (x402 HTTP flow, sandbox, dashboard HTTP API).
 
 ## Live on testnet
 Contract: [`CAAH5B5Z6RHTUTZQKLHGAXNOYV54J2WH7HLGWPNMLKJAGORY4FJD3VK4`](https://stellar.expert/explorer/testnet/contract/CAAH5B5Z6RHTUTZQKLHGAXNOYV54J2WH7HLGWPNMLKJAGORY4FJD3VK4) (deployed 2026-12-17T08:13:07Z, token: native XLM SAC

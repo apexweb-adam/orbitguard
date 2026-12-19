@@ -101,3 +101,45 @@ fn init_only_once() {
     let s = setup();
     assert_eq!(s.leash.try_init(&s.owner), Err(Ok(LeashError::AlreadyInitialized)));
 }
+
+#[test]
+fn check_is_a_dry_run() {
+    let s = setup();
+    assert_eq!(s.leash.check(&s.agent, &s.api, &10), 90);
+    assert_eq!(s.leash.usage_of(&s.agent).spent_today, 0);
+    assert_eq!(s.token.balance(&s.api), 0);
+    assert_eq!(s.token.balance(&s.owner), 1_000);
+}
+
+#[test]
+fn exact_caps_are_allowed_and_one_more_is_refused() {
+    let s = setup();
+    assert_eq!(s.leash.pay(&s.agent, &s.gpu, &60), 40);
+    assert_eq!(s.leash.pay(&s.agent, &s.gpu, &20), 20);
+    assert_eq!(s.leash.try_pay(&s.agent, &s.gpu, &1), Err(Ok(LeashError::OverMerchantDailyCap)));
+    assert_eq!(s.leash.pay(&s.agent, &s.api, &10), 10);
+    assert_eq!(s.leash.pay(&s.agent, &s.api, &10), 0);
+    assert_eq!(s.leash.try_check(&s.agent, &s.api, &1), Err(Ok(LeashError::OverDailyBudget)));
+    assert_eq!(s.token.balance(&s.owner), 900);
+}
+
+#[test]
+fn negative_amount_and_expiry_boundary() {
+    let s = setup();
+    assert_eq!(s.leash.try_pay(&s.agent, &s.api, &-5), Err(Ok(LeashError::NonPositiveAmount)));
+    s.env.ledger().set_timestamp(T0 + 7 * DAY_SECONDS - 1);
+    assert!(s.leash.try_check(&s.agent, &s.api, &1).is_ok());
+    s.env.ledger().set_timestamp(T0 + 7 * DAY_SECONDS);
+    assert_eq!(s.leash.try_check(&s.agent, &s.api, &1), Err(Ok(LeashError::Expired)));
+}
+
+#[test]
+fn revoke_unknown_agent_is_typed_and_revoked_grant_is_visible() {
+    let s = setup();
+    let stranger = Address::generate(&s.env);
+    assert_eq!(s.leash.try_revoke(&stranger), Err(Ok(LeashError::NoGrant)));
+    s.leash.revoke(&s.agent);
+    assert!(s.leash.grant_of(&s.agent).unwrap().revoked);
+    assert_eq!(s.leash.try_check(&s.agent, &s.api, &1), Err(Ok(LeashError::Revoked)));
+}
+

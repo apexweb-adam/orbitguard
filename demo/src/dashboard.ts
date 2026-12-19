@@ -2,6 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { PolicySandbox, SandboxError } from "./sandbox.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../..");
@@ -84,6 +85,11 @@ export function renderDashboardHtml(state: DashboardState): string {
   a:hover { text-decoration:underline; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.84rem; }
   section { margin-top:22px; }
+  input[type=number] { display:block; width:100%; margin-top:6px; background:#0b0f17; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 8px; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; }
+  button { background:var(--acc); color:#04121f; border:0; border-radius:8px; padding:8px 12px; font-weight:700; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--muted); border:1px solid var(--border); }
+  .trace { color:var(--muted); font-size:0.78rem; }
 </style>
 </head>
 <body>
@@ -97,6 +103,30 @@ export function renderDashboardHtml(state: DashboardState): string {
     <div class="card"><div class="label">Per-Payee Daily Cap</div><div class="val">${escapeHtml(String(policy.merchant_per_day_xlm ?? "-"))} XLM</div></div>
     <div class="card"><div class="label">Grant Expiry</div><div class="val">${escapeHtml(String(policy.expires_in_days ?? "-"))} days</div></div>
   </div>
+
+
+  <section class="card" id="playground">
+    <h2 style="margin:0 0 6px;font-size:1.1rem;">Policy Playground (interactive, offline)</h2>
+    <p class="sub" style="margin:0 0 12px;">Change the leash, then fire agent x402 requests. Decisions come from the same policy rules the Soroban contract enforces.</p>
+    <div class="grid">
+      <label class="card">Daily budget (XLM)<input id="cfg-daily" type="number" min="0" step="0.5" value="6"></label>
+      <label class="card">Per-payment cap (XLM)<input id="cfg-per" type="number" min="0" step="0.5" value="2"></label>
+      <label class="card">Payee daily cap (XLM)<input id="cfg-merchant" type="number" min="0" step="0.5" value="5"></label>
+      <div class="card"><label><input id="cfg-revoked" type="checkbox"> Revoked</label><br><label><input id="cfg-expired" type="checkbox"> Expired</label></div>
+    </div>
+    <div class="btns">
+      <button data-ep="quote">Agent: /api/quote (1 XLM)</button>
+      <button data-ep="deep-research">Agent: /api/deep-research (2 XLM)</button>
+      <button data-ep="bulk-export">Agent: /api/bulk-export (3 XLM)</button>
+      <button data-ep="rogue-vendor">Agent: /api/rogue-vendor (unlisted)</button>
+      <button id="reset" class="ghost">Reset</button>
+    </div>
+    <p id="pg-status" class="sub" style="margin:12px 0 6px;">Spent today: <b id="pg-spent">0</b> XLM, remaining <b id="pg-rem">6</b> XLM</p>
+    <table>
+      <thead><tr><th>#</th><th>Status</th><th>Endpoint</th><th>Cost</th><th>Remaining</th><th>Reason / HTTP trace</th></tr></thead>
+      <tbody id="pg-rows"><tr><td colspan="6">Click an agent request above.</td></tr></tbody>
+    </table>
+  </section>
 
   <section class="card">
     <h2 style="margin:0 0 10px;font-size:1.1rem;">x402 Agent Activity Feed</h2>
@@ -114,13 +144,61 @@ export function renderDashboardHtml(state: DashboardState): string {
     </table>
   </section>
 </main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function post(url, body){ return fetch(url, {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify(body||{})}).then(function(r){ return r.json(); }); }
+  function render(v){
+    if (v.error) { $("pg-status").textContent = "Error: " + v.error; return; }
+    $("pg-spent").textContent = v.spentTodayXlm; $("pg-rem").textContent = v.remainingTodayXlm;
+    $("pg-rows").innerHTML = v.events.length ? v.events.map(function(e){
+      var b = e.status === "paid" ? '<span class="badge ok">PAID</span>' : '<span class="badge no">REFUSED</span>';
+      var why = e.status === "paid" ? "ok" : "<code>" + esc(e.reason) + "</code> — " + esc(e.explanation);
+      return "<tr><td>" + e.n + "</td><td>" + b + "</td><td><code>" + esc(e.endpoint) + "</code></td><td>" + esc(e.amountXlm) + " XLM</td><td>" + esc(e.remainingTodayXlm) + " XLM</td><td>" + why + '<div class="trace">' + e.http.map(esc).join("<br>") + "</div></td></tr>";
+    }).join("") : '<tr><td colspan="6">Click an agent request above.</td></tr>';
+    $("cfg-daily").value = v.config.dailyBudgetXlm; $("cfg-per").value = v.config.perPaymentXlm; $("cfg-merchant").value = v.config.merchantPerDayXlm;
+    $("cfg-revoked").checked = v.config.revoked; $("cfg-expired").checked = v.config.expired;
+  }
+  function cfg(){ return post("/api/sandbox/config", { dailyBudgetXlm: Number($("cfg-daily").value), perPaymentXlm: Number($("cfg-per").value), merchantPerDayXlm: Number($("cfg-merchant").value), revoked: $("cfg-revoked").checked, expired: $("cfg-expired").checked }).then(render); }
+  ["cfg-daily","cfg-per","cfg-merchant","cfg-revoked","cfg-expired"].forEach(function(id){ $(id).addEventListener("change", cfg); });
+  document.querySelectorAll("button[data-ep]").forEach(function(btn){ btn.addEventListener("click", function(){ post("/api/sandbox/request", { endpoint: btn.getAttribute("data-ep") }).then(function(){ return fetch("/api/sandbox").then(function(r){ return r.json(); }); }).then(render); }); });
+  $("reset").addEventListener("click", function(){ post("/api/sandbox/reset").then(render); });
+  fetch("/api/sandbox").then(function(r){ return r.json(); }).then(render);
+})();
+<\/script>
 </body>
 </html>`;
 }
 
 export async function startDashboardServer(port = Number(process.env.PORT ?? 4020), rootDir = repoRoot) {
+  const sandbox = new PolicySandbox();
+  const json = (res: http.ServerResponse, code: number, body: unknown) => {
+    res.writeHead(code, { "content-type": "application/json" });
+    res.end(JSON.stringify(body, null, 2));
+  };
   const server = http.createServer((req, res) => {
     const urlPath = (req.url ?? "/").split("?")[0];
+    if (urlPath === "/api/sandbox" && req.method === "GET") return json(res, 200, sandbox.view());
+    if (urlPath?.startsWith("/api/sandbox/")) {
+      if (req.method !== "POST") return json(res, 405, { error: "use POST" });
+      let raw = "";
+      req.on("data", (c) => { raw += c; if (raw.length > 10_000) req.destroy(); });
+      req.on("end", () => {
+        try {
+          const body = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
+          if (typeof body !== "object" || body === null || Array.isArray(body)) throw new SandboxError("body must be a JSON object");
+          if (urlPath === "/api/sandbox/request") return json(res, 200, sandbox.request(body));
+          if (urlPath === "/api/sandbox/config") return json(res, 200, sandbox.configure(body));
+          if (urlPath === "/api/sandbox/reset") return json(res, 200, sandbox.reset());
+          return json(res, 404, { error: "unknown sandbox route" });
+        } catch (e) {
+          const msg = e instanceof SandboxError ? e.message : e instanceof SyntaxError ? "invalid JSON" : "internal error";
+          return json(res, e instanceof SandboxError || e instanceof SyntaxError ? 400 : 500, { error: msg });
+        }
+      });
+      return;
+    }
     const state = loadDashboardState(rootDir);
     if (urlPath === "/api/state") {
       res.writeHead(200, { "content-type": "application/json" });

@@ -1,12 +1,12 @@
 {
   "mode": "simulation",
-  "run_utc": "2026-12-18T08:14:03.387Z",
+  "run_utc": "2026-12-19T08:21:09.210Z",
   "contract_id": "CAAH5B5Z6RHTUTZQKLHGAXNOYV54J2WH7HLGWPNMLKJAGORY4FJD3VK4",
   "spent_today_xlm": 5,
   "daily_budget_xlm": 6,
   "events": [
     {
-      "atUtc": "2026-12-18T08:14:03.000Z",
+      "atUtc": "2026-12-19T08:21:09.000Z",
       "resource": "/api/quote",
       "label": "Market Data Quote",
       "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
@@ -16,7 +16,7 @@
       "reason": "ok",
       "explanation": "allowed by Leash policy & settled",
       "remainingTodayXlm": "5",
-      "txHash": "sim_57ef0601525ed64ac47e8997",
+      "txHash": "sim_2675f8d20d684c581a5deb8f",
       "httpStatus": 200,
       "responsePreview": {
         "pair": "XLM/USDC",
@@ -25,7 +25,7 @@
       }
     },
     {
-      "atUtc": "2026-12-18T08:14:03.000Z",
+      "atUtc": "2026-12-19T08:21:09.000Z",
       "resource": "/api/deep-research",
       "label": "Deep Research Brief",
       "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
@@ -35,7 +35,7 @@
       "reason": "ok",
       "explanation": "allowed by Leash policy & settled",
       "remainingTodayXlm": "3",
-      "txHash": "sim_6b2fff72899c747f440a9193",
+      "txHash": "sim_97bd315a6a9afea83f5280c1",
       "httpStatus": 200,
       "responsePreview": {
         "summary": "Soroban x402 agent spending guardrails verified.",
@@ -43,7 +43,7 @@
       }
     },
     {
-      "atUtc": "2026-12-18T08:14:03.000Z",
+      "atUtc": "2026-12-19T08:21:09.000Z",
       "resource": "/api/bulk-export",
       "label": "Bulk Export (3 XLM - over per-tx cap)",
       "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
@@ -56,7 +56,7 @@
       "httpStatus": 402
     },
     {
-      "atUtc": "2026-12-18T08:14:03.000Z",
+      "atUtc": "2026-12-19T08:21:09.000Z",
       "resource": "/api/rogue-vendor",
       "label": "Unlisted Vendor API",
       "payee": "GAXSYDVVHEIPQDYLUJEF3MWF5ZCD6Z7JSK4RMDQWJDDHQXEF3B5BFLFG",
@@ -69,7 +69,7 @@
       "httpStatus": 402
     },
     {
-      "atUtc": "2026-12-18T08:14:03.000Z",
+      "atUtc": "2026-12-19T08:21:09.000Z",
       "resource": "/api/deep-research",
       "label": "Deep Research Brief",
       "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
@@ -79,7 +79,7 @@
       "reason": "ok",
       "explanation": "allowed by Leash policy & settled",
       "remainingTodayXlm": "1",
-      "txHash": "sim_2e5cf6ac263594a3632d0e71",
+      "txHash": "sim_de4554a4280ef36b250e3e00",
       "httpStatus": 200,
       "responsePreview": {
         "summary": "Soroban x402 agent spending guardrails verified.",
@@ -87,7 +87,7 @@
       }
     },
     {
-      "atUtc": "2026-12-18T08:14:03.000Z",
+      "atUtc": "2026-12-19T08:21:09.000Z",
       "resource": "/api/quote",
       "label": "Market Data Quote",
       "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
@@ -100,7 +100,7 @@
       "httpStatus": 402
     },
     {
-      "atUtc": "2026-12-18T08:14:03.000Z",
+      "atUtc": "2026-12-19T08:21:09.000Z",
       "resource": "/api/quote",
       "label": "Market Data Quote",
       "payee": "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ",
