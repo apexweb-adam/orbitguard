@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { emptyUsage, type Policy } from "../../policy/src/policy.ts";
 import { startX402Server } from "./x402-server.ts";
-import { LeashAgentClient, SimulatedPayExecutor, SorobanCliPayExecutor } from "./agent.ts";
+import { OrbitGuardAgentClient, SimulatedPayExecutor, SorobanCliPayExecutor } from "./agent.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../..");
@@ -83,10 +83,10 @@ const server = await startX402Server({
 });
 
 const executor = liveTestnet
-  ? new SorobanCliPayExecutor({ sourceAccount: process.env.LEASH_AGENT_ACCOUNT ?? "leash-agent", network: "testnet" })
+  ? new SorobanCliPayExecutor({ sourceAccount: process.env.ORBITGUARD_AGENT_ACCOUNT ?? "orbitguard-agent", network: "testnet" })
   : new SimulatedPayExecutor();
 
-const agent = new LeashAgentClient({
+const agent = new OrbitGuardAgentClient({
   policy,
   usage: emptyUsage(nowSec),
   executor,
@@ -94,7 +94,7 @@ const agent = new LeashAgentClient({
 });
 
 try {
-  console.log(`Leash x402 Agent Demo (${liveTestnet ? "LIVE TESTNET" : "LOCAL SIMULATION"})`);
+  console.log(`OrbitGuard x402 Agent Demo (${liveTestnet ? "LIVE TESTNET" : "LOCAL SIMULATION"})`);
   console.log(`Contract: ${dep.contract_id}`);
   console.log(`Policy: ${dep.policy.per_payment_xlm} XLM/tx | ${dep.policy.merchant_per_day_xlm} XLM/payee/day | ${dep.policy.daily_budget_xlm} XLM/day`);
   console.log("------------------------------------------------------------------------");

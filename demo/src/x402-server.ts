@@ -10,7 +10,7 @@ export interface X402EndpointSpec {
 }
 
 export interface X402Challenge {
-  scheme: "stellar-soroban-leash";
+  scheme: "stellar-soroban-orbitguard";
   network: "testnet";
   contractId: string;
   assetContract: string;
@@ -82,7 +82,7 @@ export async function startX402Server(opts: X402ServerOptions, port = 0): Promis
 
     const nonce = crypto.randomBytes(8).toString("hex");
     const challenge: X402Challenge = {
-      scheme: "stellar-soroban-leash",
+      scheme: "stellar-soroban-orbitguard",
       network: "testnet",
       contractId: opts.contractId,
       assetContract: opts.assetContract,
@@ -97,7 +97,7 @@ export async function startX402Server(opts: X402ServerOptions, port = 0): Promis
 
     res.writeHead(402, {
       "content-type": "application/json",
-      "www-authenticate": `X402 scheme="stellar-soroban-leash", network="testnet", contract="${opts.contractId}"`,
+      "www-authenticate": `X402 scheme="stellar-soroban-orbitguard", network="testnet", contract="${opts.contractId}"`,
     });
     res.end(JSON.stringify({ error: "payment_required", challenge }));
   });

@@ -62,7 +62,7 @@ export function renderDashboardHtml(state: DashboardState): string {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Leash — AI Agent Spending Policies on Stellar</title>
+<title>OrbitGuard — AI Agent Spending Policies on Stellar</title>
 <style>
   :root { color-scheme: dark; --bg:#0b0f17; --card:#121926; --border:#233046; --text:#e6edf7; --muted:#93a4bd; --ok:#22c55e; --no:#ef4444; --acc:#38bdf8; }
   body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
@@ -94,7 +94,7 @@ export function renderDashboardHtml(state: DashboardState): string {
 </head>
 <body>
 <main>
-  <h1>Leash — Spending Policies for AI Agents</h1>
+  <h1>OrbitGuard — Spending Policies for AI Agents</h1>
   <p class="sub">Stellar Testnet Soroban Contract: <a href="https://stellar.expert/explorer/testnet/contract/${escapeHtml(contractId)}" target="_blank" rel="noreferrer"><code>${escapeHtml(contractId)}</code></a></p>
 
   <div class="grid">
@@ -107,7 +107,7 @@ export function renderDashboardHtml(state: DashboardState): string {
 
   <section class="card" id="playground">
     <h2 style="margin:0 0 6px;font-size:1.1rem;">Policy Playground (interactive, offline)</h2>
-    <p class="sub" style="margin:0 0 12px;">Change the leash, then fire agent x402 requests. Decisions come from the same policy rules the Soroban contract enforces.</p>
+    <p class="sub" style="margin:0 0 12px;">Tighten or loosen the policy, then fire agent x402 requests. Decisions come from the same policy rules the Soroban contract enforces.</p>
     <div class="grid">
       <label class="card">Daily budget (XLM)<input id="cfg-daily" type="number" min="0" step="0.5" value="6"></label>
       <label class="card">Per-payment cap (XLM)<input id="cfg-per" type="number" min="0" step="0.5" value="2"></label>
@@ -220,5 +220,5 @@ export async function startDashboardServer(port = Number(process.env.PORT ?? 402
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const srv = await startDashboardServer();
-  console.log(`Leash dashboard listening on ${srv.url}`);
+  console.log(`OrbitGuard dashboard listening on ${srv.url}`);
 }

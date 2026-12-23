@@ -1,5 +1,5 @@
 /**
- * Leash spending policy: the same rules the Soroban contract enforces on chain, mirrored in TypeScript so an
+ * OrbitGuard spending policy: the same rules the Soroban contract enforces on chain, mirrored in TypeScript so an
  * agent can pre-check a payment (and explain a refusal) before it signs anything, and so the dashboard can
  * show why a payment was refused. Amounts are integers in the token's smallest unit (stroops for XLM), as bigint.
  */
@@ -80,7 +80,7 @@ export function check(p: Policy, usage: Usage, s: Spend): Decision {
 /** Apply an allowed spend to usage (pure). Throws if the spend is not allowed, mirroring the contract panic. */
 export function record(p: Policy, usage: Usage, s: Spend): Usage {
   const d = check(p, usage, s);
-  if (!d.allowed) throw new Error(`leash: refused (${d.reason})`);
+  if (!d.allowed) throw new Error(`orbitguard: refused (${d.reason})`);
   const u = rolled(usage, s.at);
   const per = new Map(u.perMerchantToday);
   per.set(s.merchant, (per.get(s.merchant) ?? 0n) + s.amount);
@@ -102,7 +102,7 @@ export function explain(d: Decision): string {
   }
 }
 
-/** Soroban contract error codes (LeashError in contracts/leash/src/lib.rs) mapped to the typed reasons above. */
+/** Soroban contract error codes (OrbitGuardError in contracts/orbitguard/src/lib.rs) mapped to the typed reasons above. */
 export const CONTRACT_ERROR_REASONS: Readonly<Record<number, Reason>> = {
   2: "no_grant",
   3: "revoked",

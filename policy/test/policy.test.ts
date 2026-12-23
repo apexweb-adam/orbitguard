@@ -16,7 +16,7 @@ const policy = (over: Partial<Policy> = {}): Policy => ({
   ...over,
 });
 
-describe("leash policy", () => {
+describe("orbitguard policy", () => {
   it("allows a payment inside every limit", () => {
     const d = check(policy(), emptyUsage(T0), { merchant: API, amount: 5n, at: T0 });
     expect(d).toEqual({ allowed: true, reason: "ok", remainingToday: 95n });

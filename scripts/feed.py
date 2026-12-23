@@ -1,4 +1,4 @@
-"""Format Leash contract events (JSON lines from `stellar events --output json`) as a readable feed."""
+"""Format OrbitGuard contract events (JSON lines from `stellar events --output json`) as a readable feed."""
 import json, sys
 
 REASONS = {1: "already initialized", 2: "no grant", 3: "grant revoked", 4: "grant expired",
@@ -9,7 +9,7 @@ def xlm(s): return f"{int(s) / 1e7:g} XLM"
 def short(a): return a[:4] + ".." + a[-4:]
 
 def main(contract):
-    print("Leash activity feed (testnet)")
+    print("OrbitGuard activity feed (testnet)")
     for line in sys.stdin:
         if not line.strip(): continue
         e = json.loads(line); p = e["params"]; t = e["ledger_closed_at"]; n = e["event_name"]

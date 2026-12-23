@@ -105,7 +105,7 @@ export class PolicySandbox {
     return this.view();
   }
 
-  /** Simulate one agent x402 round trip: GET -> 402 challenge -> Leash pre-check -> pay (or refuse) -> 200. */
+  /** Simulate one agent x402 round trip: GET -> 402 challenge -> OrbitGuard pre-check -> pay (or refuse) -> 200. */
   request(input: { endpoint?: unknown; amountXlm?: unknown; payee?: unknown }): SandboxEvent {
     const item = CATALOG.find((c) => c.id === input.endpoint);
     if (!item) throw new SandboxError("unknown endpoint; use one of " + CATALOG.map((c) => c.id).join(", "));
@@ -118,9 +118,9 @@ export class PolicySandbox {
     const http = ["GET " + item.label.split(" ")[0] + " -> 402 Payment Required (" + amountXlm + " XLM to " + payee.slice(0, 6) + "...)"];
     if (d.allowed) {
       this.usage = record(p, this.usage, spend);
-      http.push("leash.check -> ok, agent signs Soroban pay()", "GET with X-Payment-Proof -> 200 OK");
+      http.push("orbitguard.check -> ok, agent signs Soroban pay()", "GET with X-Payment-Proof -> 200 OK");
     } else {
-      http.push("leash.check -> " + d.reason + ", agent refuses to sign (nothing sent on chain)");
+      http.push("orbitguard.check -> " + d.reason + ", agent refuses to sign (nothing sent on chain)");
     }
     const ev: SandboxEvent = {
       n: this.events.length + 1,

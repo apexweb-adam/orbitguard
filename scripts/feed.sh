@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Read-only activity feed for a Leash contract on testnet: grants, payments, revocations from contract events,
+# Read-only activity feed for an OrbitGuard contract on testnet: grants, payments, revocations from contract events,
 # plus the refusals recorded by the last demo run (refusals are rejected in simulation, so they emit no event).
 # No keys needed. Usage: scripts/feed.sh [CONTRACT_ID] [START_LEDGER]  (default: contract + deploy ledger from deployments/testnet.json;
 # testnet RPC keeps about 7 days of events)

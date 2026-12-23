@@ -1,9 +1,9 @@
-# Leash - 2-minute demo video script
+# OrbitGuard - 2-minute demo video script
 
 **0:00-0:15 Problem.** "AI agents now pay for APIs themselves over x402. Handing an agent a raw Stellar key means unlimited
-spend. Leash puts the agent on a leash: an on-chain Soroban policy it cannot escape."
+spend. OrbitGuard puts guardrails on the agent: an on-chain Soroban policy it cannot escape."
 
-**0:15-0:35 Contract.** Show `contracts/leash/src/lib.rs` briefly: `grant`, `pay`, `check`, `revoke`, typed `LeashError`.
+**0:15-0:35 Contract.** Show `contracts/orbitguard/src/lib.rs` briefly: `grant`, `pay`, `check`, `revoke`, typed `OrbitGuardError`.
 Run `cargo test` -> 10 passed. "Allow-list, per-payment cap, per-payee daily cap, daily budget, expiry, revoke."
 
 **0:35-1:00 Live on testnet.** Open the README contract link on stellar.expert. Click two `pay` txs (1 and 2 XLM) and the
@@ -16,4 +16,4 @@ Run `cargo test` -> 10 passed. "Allow-list, per-payment cap, per-payee daily cap
 (REFUSED over_per_payment_cap). Raise per-payment cap to 3 -> bulk-export PAID. Click rogue-vendor (merchant_not_allowed).
 Tick **Revoked** -> everything REFUSED revoked. Tick **Expired** -> expired. Reset.
 
-**1:50-2:00 Close.** "Leash: spending policies for AI agents, enforced by Soroban. Testnet live, open source, MIT."
+**1:50-2:00 Close.** "OrbitGuard: spending policies for AI agents, enforced by Soroban. Testnet live, open source, MIT."

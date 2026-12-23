@@ -1,19 +1,19 @@
-# Leash — DoraHacks Submission Packet (Stellar Hacks: Full Orbit)
+# OrbitGuard — DoraHacks Submission Packet (Stellar Hacks: Full Orbit)
 
 > **Status:** Ready to paste into DoraHacks BUIDL form once public repo + DoraHacks account + XLM payout address are authorized.
 > **Last verified:** 2026-12-23 (Horizon Testnet HTTP 200 on deploy/pay/revoke txs; `cargo test` 10/10 PASS; `npm test` PASS; secret/PII scan CLEAN).
 
 ## BUIDL Name
-**Leash — On-Chain Spending Policies for AI Agents on Stellar**
+**OrbitGuard — On-Chain Spending Policies for AI Agents on Stellar**
 
 ## One-Line Tagline
-Give AI agents a Soroban spending leash: payee allow-lists, per-payment & daily caps, auto-expiry, and an instant kill switch for x402 API payments.
+Give AI agents Soroban spending guardrails: payee allow-lists, per-payment & daily caps, auto-expiry, and an instant kill switch for x402 API payments.
 
 ## Problem
 Autonomous AI agents are beginning to pay for APIs, data, and compute via HTTP 402 (x402 / MPP). Handing an agent a raw Stellar private key means a single prompt injection, retry loop, or hallucinated URL can drain the entire account.
 
 ## Solution
-**Leash** is a Soroban smart contract + TypeScript policy mirror + x402 agent demo + interactive dashboard:
+**OrbitGuard** is a Soroban smart contract + TypeScript policy mirror + x402 agent demo + interactive dashboard:
 - **Scoped delegation:** Owner approves a token allowance and calls `grant(agent, policy)` with allowed payees, per-payment cap, per-payee daily cap, overall daily budget, and expiry timestamp.
 - **Typed refusals (no wasted fees):** Every violation (`#2 no_grant`, `#3 revoked`, `#4 expired`, `#5 merchant_not_allowed`, `#6 over_per_payment_cap`, `#7 over_merchant_daily_cap`, `#8 over_daily_budget`, `#9 non_positive_amount`) fails deterministically in Soroban simulation and maps 1:1 in the TS policy mirror.
 - **Instant kill switch:** `revoke(agent)` immediately blocks all further agent payments on-chain.
@@ -28,7 +28,7 @@ Autonomous AI agents are beginning to pay for APIs, data, and compute via HTTP 4
 - **Revoke tx (ledger 6294306):** `90124704a5b528bf86f2ba15c62f0fb22e86b542824847738ee2af2578be635f`
 
 ## Honest Disclosure (Real vs Mocked)
-- **Real / on-chain:** Soroban Rust contract (`contracts/leash`), 10 Rust unit tests, deployed and executed on Stellar Testnet with verifiable Horizon transaction hashes.
+- **Real / on-chain:** Soroban Rust contract (`contracts/orbitguard`), 10 Rust unit tests, deployed and executed on Stellar Testnet with verifiable Horizon transaction hashes.
 - **Local / mocked for zero-key judge quickstart:** `npm run demo` and `npm run dashboard` use a local HTTP 402 mock merchant server + exact TS mirror of the contract rules so judges can test all 7 cases in 30 seconds without needing funded keys; `--live-testnet` exercises the live contract.
 
 ## Judging Criteria Mapping

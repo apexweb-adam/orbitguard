@@ -34,7 +34,7 @@ export class SorobanCliPayExecutor implements PayExecutor {
 
   constructor(opts: { sourceAccount: string; network?: string }) {
     if ((opts.network ?? "testnet") !== "testnet") {
-      throw new Error("Leash demo refuses to run on non-testnet networks");
+      throw new Error("OrbitGuard demo refuses to run on non-testnet networks");
     }
     this.sourceAccount = opts.sourceAccount;
     this.network = "testnet";
@@ -82,7 +82,7 @@ export interface AgentCallEvent {
   responsePreview?: unknown;
 }
 
-export class LeashAgentClient {
+export class OrbitGuardAgentClient {
   public policy: Policy;
   public usage: Usage;
   public readonly events: AgentCallEvent[] = [];
@@ -161,7 +161,7 @@ export class LeashAgentClient {
       amountStroops: ch.amountStroops,
       status: "paid",
       reason: "ok",
-      explanation: "allowed by Leash policy & settled",
+      explanation: "allowed by OrbitGuard policy & settled",
       remainingTodayXlm: formatXlm(decision.remainingToday),
       txHash,
       httpStatus: paidResp.status,

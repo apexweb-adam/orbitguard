@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { emptyUsage, type Policy } from "../../policy/src/policy.ts";
 import { startX402Server } from "../src/x402-server.ts";
-import { LeashAgentClient, SimulatedPayExecutor } from "../src/agent.ts";
+import { OrbitGuardAgentClient, SimulatedPayExecutor } from "../src/agent.ts";
 import { startDashboardServer } from "../src/dashboard.ts";
 
 const XLM = 10_000_000n;
@@ -9,7 +9,7 @@ const ALLOWED = "GAZSM6I6TP2IE6PPUOHKM7XGNNIFP65HUVOUQ4VUZM3TIE6WSZR7UUDQ";
 const UNLISTED = "GAXSYDVVHEIPQDYLUJEF3MWF5ZCD6Z7JSK4RMDQWJDDHQXEF3B5BFLFG";
 const AGENT = "GASM6RAOAQLIE437KCQ5ENDCBO4LXKWH5CIFJ5PK4LLNHK3APYQ3IBBN";
 
-describe("Leash x402 Agent & Dashboard", () => {
+describe("OrbitGuard x402 Agent & Dashboard", () => {
   it("enforces caps, allowlist, daily limit, and revocation over real HTTP 402", async () => {
     const now = 1_765_900_000;
     const server = await startX402Server({
@@ -31,7 +31,7 @@ describe("Leash x402 Agent & Dashboard", () => {
       revoked: false,
     };
 
-    const agent = new LeashAgentClient({
+    const agent = new OrbitGuardAgentClient({
       policy,
       usage: emptyUsage(now),
       executor: new SimulatedPayExecutor(),
@@ -82,7 +82,7 @@ describe("Leash x402 Agent & Dashboard", () => {
       const htmlRes = await fetch(dash.url);
       expect(htmlRes.status).toBe(200);
       const html = await htmlRes.text();
-      expect(html).toContain("Leash — Spending Policies for AI Agents");
+      expect(html).toContain("OrbitGuard — Spending Policies for AI Agents");
       expect(html).toContain("CAAH5B5Z6RHTUTZQKLHGAXNOYV54J2WH7HLGWPNMLKJAGORY4FJD3VK4");
 
       const jsonRes = await fetch(`${dash.url}/api/state`);

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["contracts/leash"]
+members = ["contracts/orbitguard"]
 
 [workspace.dependencies]
 soroban-sdk = "30"
