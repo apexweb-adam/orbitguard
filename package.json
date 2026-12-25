@@ -5,6 +5,7 @@
   "scripts": {
     "demo": "cd demo && npm run demo",
     "dashboard": "cd demo && npm run dashboard",
-    "test": "cargo test && cd policy && npm test && npx tsc --noEmit && cd ../demo && npm test && npx tsc --noEmit"
+    "test": "cargo test && cd policy && npm test && npx tsc --noEmit && cd ../demo && npm test && npx tsc --noEmit",
+    "build:pages": "node --experimental-strip-types demo/src/build-pages.ts"
   }
 }
